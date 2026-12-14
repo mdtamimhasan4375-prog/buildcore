@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost Estimator — BuildCore Construction</title>
+<meta name="description" content="BuildCore Construction — residential, commercial and industrial building across Bangladesh. Transparent estimates, engineered safety, on-time handover.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🏗️ RAJUK-enlisted contractor · Licence BC-2011-0847 · ISO 9001:2015</span><span><a href="tel:+8801700000847">📞 +880 1700-000847</a> · <a href="mailto:hello@buildcore.example.com">hello@buildcore.example.com</a></span></div></div>
+<header class="sitehead"><div class="wrap headin">
+<a class="logo" href="index.html"><span class="logobox">B</span><span>BUILD<b>CORE</b><small>CONSTRUCTION LTD.</small></span></a>
+<button id="burger" aria-label="Menu">☰</button>
+<nav id="mainNav"><a href="index.html" class="">Home</a><a href="services.html" class="">Services</a><a href="projects.html" class="">Projects</a><a href="estimator.html" class="on">Cost Estimator</a><a href="process.html" class="">Process & Safety</a><a href="team.html" class="">Team</a><a href="insights.html" class="">Insights</a><a href="about.html" class="">About</a></nav>
+<div class="headactions"><button id="themeBtn" aria-label="Toggle theme">🌙</button><span id="authArea"></span><a class="btn small" href="quote.html">Get a quote</a></div>
+</div></header><main>
+
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="index.html">Home</a> / Cost Estimator</p>
+<h1>Cost estimator</h1><p>A realistic budget range in two minutes — the same rate bands our QS team uses, updated for 2026 material prices.</p></div></section>
+<section class="section"><div class="wrap split">
+<div class="panel"><h2 style="font-size:1.5rem">Tell us about the build</h2>
+<form id="estForm" novalidate>
+<div class="formgrid">
+<div class="field"><label>Project type</label><select id="type">
+<option value="4200">Residential building</option><option value="5100">Commercial / office</option>
+<option value="3600">Industrial / warehouse</option><option value="1850">Renovation / retrofit</option>
+<option value="1450">Interior fit-out</option></select></div>
+<div class="field"><label>Finishing grade</label><select id="grade">
+<option value="0.88">Standard — durable, clean</option><option value="1" selected>Premium — our most chosen</option>
+<option value="1.32">Luxury — imported finishes</option></select></div>
+<div class="field full"><label>Built-up area: <b id="areaOut">5,000</b> sq ft</label>
+<input type="range" id="area" min="600" max="60000" step="100" value="5000"></div>
+<div class="field"><label>Floors</label><select id="floors"><option value="1">1–2 floors</option><option value="1.06">3–6 floors</option><option value="1.13">7–12 floors</option><option value="1.21">13+ floors</option></select></div>
+<div class="field"><label>Soil condition</label><select id="soil"><option value="1">Good / tested</option><option value="1.09">Soft — piling likely</option><option value="1.04">Unknown — allow contingency</option></select></div>
+<div class="field"><label>Location</label><select id="loc"><option value="1">Dhaka</option><option value="0.97">Chattogram / Khulna</option><option value="0.94">Other districts</option><option value="1.08">Remote / island site</option></select></div>
+<div class="field"><label>Add-ons</label><select id="addons"><option value="0">None for now</option><option value="450">+ Lift & generator backup</option><option value="380">+ Rooftop solar & rainwater</option><option value="720">+ Both packages</option></select></div>
+</div>
+<div class="field"><label>Your name (to save this estimate)</label><input id="ename" placeholder="e.g. Rahman family duplex"></div>
+<button class="btn" type="submit" style="width:100%;justify-content:center">💾 Save this estimate to my portal</button>
+<p style="color:var(--muted);font-size:.88rem">Saved estimates appear in your <a href="dashboard.html" style="color:var(--brand);font-weight:700">client portal</a> and pre-fill your quote request.</p>
+</form></div>
+<aside>
+<div class="panel" style="background:var(--dark);color:#fff;border:none">
+<p class="eyebrow">Estimated budget</p>
+<div id="total" style="font-size:2.2rem;font-weight:900;line-height:1.15">—</div>
+<p id="range" style="color:#c3ccd5;margin:6px 0 0"></p>
+<table style="margin-top:16px;color:#eef1f4"><tbody id="breakdown"></tbody></table>
+<p style="color:#9aa6b1;font-size:.86rem">Indicative range (±8%) before soil test and drawings. Your free site visit converts this into a fixed open-book BOQ.</p>
+<a class="btn" href="quote.html" style="width:100%;justify-content:center">Turn this into a fixed quote →</a></div>
+<div class="panel" style="margin-top:20px"><h3>What moves the number?</h3>
+<ul class="checks"><li>Soil: piling can add 8–12% on soft Dhaka plots</li>
+<li>Grade: luxury finishes are ~50% above standard</li>
+<li>Height: lifts, fire systems and deeper foundations</li>
+<li>Programme: a realistic schedule is cheaper than a rushed one</li></ul>
+<a href="article.html?id=cost-per-sqft" style="color:var(--brand);font-weight:750">Read: what a square foot really costs →</a></div>
+</aside></div></section>
+</main>
+<footer><div class="wrap footgrid">
+<div><a class="logo light" href="index.html"><span class="logobox">B</span><span>BUILD<b>CORE</b><small>CONSTRUCTION LTD.</small></span></a>
+<p>We design and build homes, workplaces and industrial facilities across Bangladesh — with engineered safety, transparent budgets and handovers you can set your calendar by.</p>
+<p>📍 BuildCore Tower, Level 9, Gulshan Avenue, Dhaka 1212<br>📞 +880 1700-000847 · ✉️ hello@buildcore.example.com<br>🕘 Sat–Thu, 9:00 AM – 7:00 PM</p></div>
+<div><h4>Services</h4><a href="services.html">All services</a><a href="estimator.html">Cost estimator</a><a href="quote.html">Request a quote</a><a href="process.html">Process &amp; safety</a><a href="projects.html">Completed projects</a></div>
+<div><h4>Company</h4><a href="about.html">About BuildCore</a><a href="team.html">Leadership team</a><a href="careers.html">Careers</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div>
+<div><h4>Site briefings</h4><p>One practical email a month: material prices, approval timelines and builds worth studying.</p>
+<form class="news"><input type="email" placeholder="Your email address" aria-label="Email"><button class="btn small" type="submit">Subscribe</button></form>
+<p class="fine">Licence BC-2011-0847 · Trade licence TRAD/DNCC/084721/2011</p></div>
+</div><div class="wrap footbar"><span>© 2026 BuildCore Construction Ltd. All rights reserved.</span><span><a href="faq.html">Privacy &amp; terms</a> · <a href="dashboard.html">Client portal</a></span></div></footer>
+<a class="callfab" href="quote.html">📐 Free estimate</a>
+<script src="data.js"></script><script src="app.js"></script>
+<script>
+function calc(){
+ var rate=+document.getElementById('type').value,grade=+document.getElementById('grade').value,
+ area=+document.getElementById('area').value,floors=+document.getElementById('floors').value,
+ soil=+document.getElementById('soil').value,loc=+document.getElementById('loc').value,addons=+document.getElementById('addons').value;
+ document.getElementById('areaOut').textContent=area.toLocaleString();
+ var base=rate*grade*floors*soil*loc, per=base+addons, total=per*area;
+ var crore=function(n){return '৳'+(n/10000000).toFixed(2)+' crore'};
+ document.getElementById('total').textContent=total>=10000000?crore(total):BC.money(total);
+ document.getElementById('range').textContent='Likely range '+ (total*0.92>=10000000?crore(total*0.92):BC.money(total*0.92))+' – '+(total*1.08>=10000000?crore(total*1.08):BC.money(total*1.08))+' · '+BC.money(per)+' per sq ft';
+ var rows=[['Structure & envelope (42%)',total*0.42],['Finishes & joinery (31%)',total*0.31],['MEP — electrical, plumbing, HVAC (17%)',total*0.17],['External works & approvals (10%)',total*0.10]];
+ document.getElementById('breakdown').innerHTML=rows.map(function(r){return '<tr><td style="border-color:#2b333e">'+r[0]+'</td><td style="border-color:#2b333e;text-align:right;font-weight:750">'+(r[1]>=10000000?crore(r[1]):BC.money(r[1]))+'</td></tr>'}).join('');
+ return {total:Math.round(total),per:Math.round(per),area:area};
+}
+['type','grade','area','floors','soil','loc','addons'].forEach(function(i){document.getElementById(i).addEventListener('input',calc);document.getElementById(i).addEventListener('change',calc)});
+calc();
+document.getElementById('estForm').onsubmit=function(e){e.preventDefault();
+ var r=calc();var name=document.getElementById('ename').value.trim()||'Untitled estimate';
+ var typeName=document.getElementById('type').selectedOptions[0].textContent;
+ var list=BC.store('estimates')||[];
+ list.unshift({id:'EST-'+Date.now().toString().slice(-6),name:name,type:typeName,area:r.area,per:r.per,total:r.total,date:new Date().toISOString()});
+ BC.store('estimates',list);
+ BC.toast('Estimate saved — see it in your client portal 🏗️');
+ setTimeout(function(){location.href='dashboard.html'},900);};
+</script></body></html>

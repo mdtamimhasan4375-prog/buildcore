@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — BuildCore Construction</title>
+<meta name="description" content="BuildCore Construction — residential, commercial and industrial building across Bangladesh. Transparent estimates, engineered safety, on-time handover.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🏗️ RAJUK-enlisted contractor · Licence BC-2011-0847 · ISO 9001:2015</span><span><a href="tel:+8801700000847">📞 +880 1700-000847</a> · <a href="mailto:hello@buildcore.example.com">hello@buildcore.example.com</a></span></div></div>
+<header class="sitehead"><div class="wrap headin">
+<a class="logo" href="index.html"><span class="logobox">B</span><span>BUILD<b>CORE</b><small>CONSTRUCTION LTD.</small></span></a>
+<button id="burger" aria-label="Menu">☰</button>
+<nav id="mainNav"><a href="index.html" class="">Home</a><a href="services.html" class="">Services</a><a href="projects.html" class="">Projects</a><a href="estimator.html" class="">Cost Estimator</a><a href="process.html" class="">Process & Safety</a><a href="team.html" class="">Team</a><a href="insights.html" class="">Insights</a><a href="about.html" class="">About</a></nav>
+<div class="headactions"><button id="themeBtn" aria-label="Toggle theme">🌙</button><span id="authArea"></span><a class="btn small" href="quote.html">Get a quote</a></div>
+</div></header><main>
+
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="index.html">Home</a> / Contact</p>
+<h1>Contact us</h1><p>Estimates, partnerships, press or a building emergency — the right team replies within one working day.</p></div></section>
+<section class="section"><div class="wrap split">
+<div class="panel" id="contactPanel"><h2 style="font-size:1.5rem">Send a message</h2>
+<form id="contactForm" novalidate><div class="formgrid">
+<div class="field"><label>Full name *</label><input id="cname" required placeholder="Your name"><span class="err">Tell us your name</span></div>
+<div class="field"><label>Email *</label><input id="cemail" type="email" required placeholder="you@example.com"><span class="err">Enter a valid email</span></div>
+<div class="field"><label>Topic *</label><select id="ctopic" required><option>New project / estimate</option><option>Existing project</option><option>Maintenance contract</option><option>Partnership / subcontracting</option><option>Careers</option><option>Press</option><option>Something else</option></select><span class="err">Choose a topic</span></div>
+<div class="field"><label>Phone</label><input id="cphone" placeholder="+880 1XXX-XXXXXX"></div>
+<div class="field full"><label>Message *</label><textarea id="cmsg" rows="5" required data-min="20" placeholder="How can we help? (at least 20 characters)"></textarea><span class="err">Please write a little more (20+ characters)</span></div>
+</div><button class="btn" type="submit" style="width:100%;justify-content:center">Send message</button></form></div>
+<aside>
+<div class="panel"><h3>Head office</h3><p style="color:var(--muted)">📍 BuildCore Tower, Level 9<br>Gulshan Avenue, Dhaka 1212<br>📞 <a href="tel:+8801700000847" style="color:var(--brand);font-weight:750">+880 1700-000847</a><br>✉️ hello@buildcore.example.com<br>🕘 Sat–Thu, 9:00 AM – 7:00 PM</p></div>
+<div class="panel" style="margin-top:20px"><h3>Regional offices</h3><table>
+<tr><td><b>Chattogram</b></td><td>Agrabad C/A</td></tr>
+<tr><td><b>Gazipur</b></td><td>Workshops &amp; plant yard, Tongi</td></tr>
+<tr><td><b>Khulna</b></td><td>Sonadanga</td></tr>
+<tr><td><b>Cox's Bazar</b></td><td>Hotel project office, Kolatoli</td></tr></table>
+<p style="color:var(--muted);font-size:.9rem">Maintenance emergencies: call the main number any hour — duty engineer responds 24/7.</p></div>
+<img src="images/office.jpg" alt="BuildCore head office meeting" style="border-radius:16px;margin-top:20px;height:230px;width:100%;object-fit:cover">
+</aside></div></section>
+</main>
+<footer><div class="wrap footgrid">
+<div><a class="logo light" href="index.html"><span class="logobox">B</span><span>BUILD<b>CORE</b><small>CONSTRUCTION LTD.</small></span></a>
+<p>We design and build homes, workplaces and industrial facilities across Bangladesh — with engineered safety, transparent budgets and handovers you can set your calendar by.</p>
+<p>📍 BuildCore Tower, Level 9, Gulshan Avenue, Dhaka 1212<br>📞 +880 1700-000847 · ✉️ hello@buildcore.example.com<br>🕘 Sat–Thu, 9:00 AM – 7:00 PM</p></div>
+<div><h4>Services</h4><a href="services.html">All services</a><a href="estimator.html">Cost estimator</a><a href="quote.html">Request a quote</a><a href="process.html">Process &amp; safety</a><a href="projects.html">Completed projects</a></div>
+<div><h4>Company</h4><a href="about.html">About BuildCore</a><a href="team.html">Leadership team</a><a href="careers.html">Careers</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div>
+<div><h4>Site briefings</h4><p>One practical email a month: material prices, approval timelines and builds worth studying.</p>
+<form class="news"><input type="email" placeholder="Your email address" aria-label="Email"><button class="btn small" type="submit">Subscribe</button></form>
+<p class="fine">Licence BC-2011-0847 · Trade licence TRAD/DNCC/084721/2011</p></div>
+</div><div class="wrap footbar"><span>© 2026 BuildCore Construction Ltd. All rights reserved.</span><span><a href="faq.html">Privacy &amp; terms</a> · <a href="dashboard.html">Client portal</a></span></div></footer>
+<a class="callfab" href="quote.html">📐 Free estimate</a>
+<script src="data.js"></script><script src="app.js"></script>
+<script>
+var u=BC.user();if(u){document.getElementById('cname').value=u.name;document.getElementById('cemail').value=u.email}
+document.getElementById('contactForm').onsubmit=function(e){e.preventDefault();
+ if(!BC.validate(this))return;
+ var msgs=BC.store('messages')||[];
+ var ref='BCM-'+Date.now().toString().slice(-6);
+ msgs.unshift({ref:ref,topic:document.getElementById('ctopic').value,date:new Date().toISOString(),status:'Received'});
+ BC.store('messages',msgs);
+ document.getElementById('contactPanel').innerHTML='<div class="empty"><div class="big">✉️</div><h2>Message received</h2>'+
+ '<p>Reference <b>'+ref+'</b> · '+document.getElementById('ctopic').value+'<br>We reply to '+document.getElementById('cemail').value.trim()+' within one working day.</p>'+
+ '<a class="btn" href="quote.html">Request a free estimate</a> <a class="btn ghost" href="faq.html">Read the FAQ</a></div>';
+ BC.toast('Message '+ref+' sent ✉️');window.scrollTo({top:0,behavior:'smooth'});};
+</script></body></html>

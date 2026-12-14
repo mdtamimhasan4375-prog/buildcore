@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insight — BuildCore Construction</title>
+<meta name="description" content="BuildCore Construction — residential, commercial and industrial building across Bangladesh. Transparent estimates, engineered safety, on-time handover.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🏗️ RAJUK-enlisted contractor · Licence BC-2011-0847 · ISO 9001:2015</span><span><a href="tel:+8801700000847">📞 +880 1700-000847</a> · <a href="mailto:hello@buildcore.example.com">hello@buildcore.example.com</a></span></div></div>
+<header class="sitehead"><div class="wrap headin">
+<a class="logo" href="index.html"><span class="logobox">B</span><span>BUILD<b>CORE</b><small>CONSTRUCTION LTD.</small></span></a>
+<button id="burger" aria-label="Menu">☰</button>
+<nav id="mainNav"><a href="index.html" class="">Home</a><a href="services.html" class="">Services</a><a href="projects.html" class="">Projects</a><a href="estimator.html" class="">Cost Estimator</a><a href="process.html" class="">Process & Safety</a><a href="team.html" class="">Team</a><a href="insights.html" class="on">Insights</a><a href="about.html" class="">About</a></nav>
+<div class="headactions"><button id="themeBtn" aria-label="Toggle theme">🌙</button><span id="authArea"></span><a class="btn small" href="quote.html">Get a quote</a></div>
+</div></header><main>
+
+<section class="section tight"><div class="wrap" id="wrap" style="max-width:860px"></div></section>
+</main>
+<footer><div class="wrap footgrid">
+<div><a class="logo light" href="index.html"><span class="logobox">B</span><span>BUILD<b>CORE</b><small>CONSTRUCTION LTD.</small></span></a>
+<p>We design and build homes, workplaces and industrial facilities across Bangladesh — with engineered safety, transparent budgets and handovers you can set your calendar by.</p>
+<p>📍 BuildCore Tower, Level 9, Gulshan Avenue, Dhaka 1212<br>📞 +880 1700-000847 · ✉️ hello@buildcore.example.com<br>🕘 Sat–Thu, 9:00 AM – 7:00 PM</p></div>
+<div><h4>Services</h4><a href="services.html">All services</a><a href="estimator.html">Cost estimator</a><a href="quote.html">Request a quote</a><a href="process.html">Process &amp; safety</a><a href="projects.html">Completed projects</a></div>
+<div><h4>Company</h4><a href="about.html">About BuildCore</a><a href="team.html">Leadership team</a><a href="careers.html">Careers</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div>
+<div><h4>Site briefings</h4><p>One practical email a month: material prices, approval timelines and builds worth studying.</p>
+<form class="news"><input type="email" placeholder="Your email address" aria-label="Email"><button class="btn small" type="submit">Subscribe</button></form>
+<p class="fine">Licence BC-2011-0847 · Trade licence TRAD/DNCC/084721/2011</p></div>
+</div><div class="wrap footbar"><span>© 2026 BuildCore Construction Ltd. All rights reserved.</span><span><a href="faq.html">Privacy &amp; terms</a> · <a href="dashboard.html">Client portal</a></span></div></footer>
+<a class="callfab" href="quote.html">📐 Free estimate</a>
+<script src="data.js"></script><script src="app.js"></script>
+<script>
+var id=new URLSearchParams(location.search).get('id')||'cost-per-sqft';
+var a=BC_ARTICLES.filter(function(x){return x.id===id})[0]||BC_ARTICLES[0];
+document.title=a.title+' — BuildCore Insights';
+var saved=BC.saved().indexOf('article:'+a.id)>=0;
+var others=BC_ARTICLES.filter(function(x){return x.id!==a.id}).slice(0,3);
+document.getElementById('wrap').innerHTML=
+'<p class="crumb" style="color:var(--muted)"><a href="index.html" style="color:var(--brand)">Home</a> / <a href="insights.html" style="color:var(--brand)">Insights</a> / '+a.cat+'</p>'+
+'<p class="eyebrow">'+a.cat+'</p><h1 style="text-transform:none;font-size:clamp(1.9rem,4.4vw,3rem)">'+a.title+'</h1>'+
+'<div class="meta" style="margin-bottom:20px"><span>✍️ BuildCore Insights team</span><span>🗓 '+BC.fmtDate(a.date)+'</span><span>⏱ '+a.mins+' min read</span></div>'+
+'<img class="detailhero" style="height:380px" src="'+a.img+'" alt="'+a.cat+'">'+
+'<div style="font-size:1.06rem;margin-top:28px"><p class="lead">'+a.excerpt+'</p>'+
+'<p>Every BuildCore estimate starts from the same principle: show the client the maths. When you understand what a square foot contains — structure, finishes, MEP, external works and approvals — you can make grade and scope decisions with your eyes open instead of discovering them in variation claims.</p>'+
+'<p>On soft Dhaka soil, foundations are the single biggest swing factor. A soil investigation costing less than a week of site overheads decides between a raft and bored piles, and that decision alone can move a budget by ten percent. We never price a building before we know what it stands on.</p>'+
+'<p>The second lever is programme realism. A schedule that respects the monsoon, curing times and approval gates is not slower in the end — it is cheaper, because idle labour and emergency procurement are where budgets quietly bleed.</p>'+
+'<h2 style="font-size:1.5rem">What to ask any builder</h2><ul class="checks"><li>Show me the BOQ line by line, with material grades named</li><li>Who tests the concrete, and will I see the raw results?</li><li>What happens, in the contract, if you hand over late?</li><li>What exactly does the warranty cover, and for how long?</li></ul>'+
+'<p>Ask those four questions and you will learn more in ten minutes than from any brochure — including ours. Then hold us to the answers.</p></div>'+
+'<div style="display:flex;gap:12px;flex-wrap:wrap;margin:28px 0"><button class="btn ghost" data-save="article:'+a.id+'">'+(saved?'♥ Bookmarked':'♡ Bookmark article')+'</button>'+
+'<a class="btn" href="estimator.html">Try the cost estimator</a><a class="btn ghost" href="quote.html">Request a free estimate</a></div>'+
+'<h2 style="margin-top:40px">Keep reading</h2><div class="grid g3" style="margin-top:18px">'+others.map(BC.articleCard).join('')+'</div>';
+BC.bindSave(document);
+</script></body></html>

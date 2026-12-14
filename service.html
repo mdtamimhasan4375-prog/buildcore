@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service detail — BuildCore Construction</title>
+<meta name="description" content="BuildCore Construction — residential, commercial and industrial building across Bangladesh. Transparent estimates, engineered safety, on-time handover.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🏗️ RAJUK-enlisted contractor · Licence BC-2011-0847 · ISO 9001:2015</span><span><a href="tel:+8801700000847">📞 +880 1700-000847</a> · <a href="mailto:hello@buildcore.example.com">hello@buildcore.example.com</a></span></div></div>
+<header class="sitehead"><div class="wrap headin">
+<a class="logo" href="index.html"><span class="logobox">B</span><span>BUILD<b>CORE</b><small>CONSTRUCTION LTD.</small></span></a>
+<button id="burger" aria-label="Menu">☰</button>
+<nav id="mainNav"><a href="index.html" class="">Home</a><a href="services.html" class="on">Services</a><a href="projects.html" class="">Projects</a><a href="estimator.html" class="">Cost Estimator</a><a href="process.html" class="">Process & Safety</a><a href="team.html" class="">Team</a><a href="insights.html" class="">Insights</a><a href="about.html" class="">About</a></nav>
+<div class="headactions"><button id="themeBtn" aria-label="Toggle theme">🌙</button><span id="authArea"></span><a class="btn small" href="quote.html">Get a quote</a></div>
+</div></header><main>
+
+<section class="section tight"><div class="wrap" id="wrap"></div></section>
+</main>
+<footer><div class="wrap footgrid">
+<div><a class="logo light" href="index.html"><span class="logobox">B</span><span>BUILD<b>CORE</b><small>CONSTRUCTION LTD.</small></span></a>
+<p>We design and build homes, workplaces and industrial facilities across Bangladesh — with engineered safety, transparent budgets and handovers you can set your calendar by.</p>
+<p>📍 BuildCore Tower, Level 9, Gulshan Avenue, Dhaka 1212<br>📞 +880 1700-000847 · ✉️ hello@buildcore.example.com<br>🕘 Sat–Thu, 9:00 AM – 7:00 PM</p></div>
+<div><h4>Services</h4><a href="services.html">All services</a><a href="estimator.html">Cost estimator</a><a href="quote.html">Request a quote</a><a href="process.html">Process &amp; safety</a><a href="projects.html">Completed projects</a></div>
+<div><h4>Company</h4><a href="about.html">About BuildCore</a><a href="team.html">Leadership team</a><a href="careers.html">Careers</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div>
+<div><h4>Site briefings</h4><p>One practical email a month: material prices, approval timelines and builds worth studying.</p>
+<form class="news"><input type="email" placeholder="Your email address" aria-label="Email"><button class="btn small" type="submit">Subscribe</button></form>
+<p class="fine">Licence BC-2011-0847 · Trade licence TRAD/DNCC/084721/2011</p></div>
+</div><div class="wrap footbar"><span>© 2026 BuildCore Construction Ltd. All rights reserved.</span><span><a href="faq.html">Privacy &amp; terms</a> · <a href="dashboard.html">Client portal</a></span></div></footer>
+<a class="callfab" href="quote.html">📐 Free estimate</a>
+<script src="data.js"></script><script src="app.js"></script>
+<script>
+var id=new URLSearchParams(location.search).get('id')||'residential';
+var s=BC.service(id)||BC_SERVICES[0];
+document.title=s.name+' — BuildCore Construction';
+var saved=BC.saved().indexOf('service:'+s.id)>=0;
+var related=BC_PROJECTS.filter(function(p){return p.cat===s.cat}).slice(0,3);
+if(!related.length)related=BC_PROJECTS.slice(0,3);
+document.getElementById('wrap').innerHTML=
+'<p class="crumb" style="color:var(--muted)"><a href="index.html" style="color:var(--brand)">Home</a> / <a href="services.html" style="color:var(--brand)">Services</a> / '+s.name+'</p>'+
+'<img class="detailhero" src="'+s.img+'" alt="'+s.name+'">'+
+'<div class="specgrid"><div class="spec"><b>'+BC.money(s.price)+'</b><span>'+s.unit+'</span></div>'+
+'<div class="spec"><b>'+s.done+'</b><span>projects delivered</span></div>'+
+'<div class="spec"><b>'+s.rating.toFixed(1)+' ★</b><span>average client score</span></div>'+
+'<div class="spec"><b>5 years</b><span>structure & workmanship warranty</span></div></div>'+
+'<div class="split"><div><p class="eyebrow">'+s.cat+'</p><h1 style="text-transform:none;font-size:clamp(1.9rem,4vw,2.8rem)">'+s.name+'</h1><p class="lead">'+s.desc+'</p>'+
+'<h2 style="font-size:1.4rem;margin-top:28px">What is included</h2><ul class="checks">'+s.includes.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul>'+
+'<h2 style="font-size:1.4rem;margin-top:28px">How we deliver it</h2><ol>'+s.process.map(function(i){return '<li style="padding:5px 0">'+i+'</li>'}).join('')+'</ol></div>'+
+'<aside class="panel"><h3>Start with a free estimate</h3><p style="color:var(--muted)">An engineer visits your site, then you receive an open-book BOQ within 5 working days. No obligation.</p>'+
+'<p class="price">'+BC.money(s.price)+'<small>'+s.unit+' · final rate depends on soil, grade & scope</small></p>'+
+'<a class="btn" style="width:100%;justify-content:center;margin:10px 0" href="quote.html?service='+s.id+'">Request my free estimate</a>'+
+'<a class="btn ghost" style="width:100%;justify-content:center" href="estimator.html">Try the cost estimator</a>'+
+'<button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px" data-save="service:'+s.id+'">'+(saved?'♥ Saved to portal':'♡ Save this service')+'</button>'+
+'<p style="color:var(--muted);font-size:.88rem;margin-top:14px">📞 Prefer to talk? <a href="tel:+8801700000847" style="color:var(--brand);font-weight:700">+880 1700-000847</a><br>Sat–Thu, 9 AM – 7 PM</p></aside></div>'+
+'<h2 style="margin-top:48px">Recent '+s.cat.toLowerCase()+' work</h2><div class="grid g3" style="margin-top:20px">'+related.map(BC.projectCard).join('')+'</div>';
+BC.bindSave(document);
+</script></body></html>

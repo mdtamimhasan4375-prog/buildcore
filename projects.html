@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — BuildCore Construction</title>
+<meta name="description" content="BuildCore Construction — residential, commercial and industrial building across Bangladesh. Transparent estimates, engineered safety, on-time handover.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🏗️ RAJUK-enlisted contractor · Licence BC-2011-0847 · ISO 9001:2015</span><span><a href="tel:+8801700000847">📞 +880 1700-000847</a> · <a href="mailto:hello@buildcore.example.com">hello@buildcore.example.com</a></span></div></div>
+<header class="sitehead"><div class="wrap headin">
+<a class="logo" href="index.html"><span class="logobox">B</span><span>BUILD<b>CORE</b><small>CONSTRUCTION LTD.</small></span></a>
+<button id="burger" aria-label="Menu">☰</button>
+<nav id="mainNav"><a href="index.html" class="">Home</a><a href="services.html" class="">Services</a><a href="projects.html" class="on">Projects</a><a href="estimator.html" class="">Cost Estimator</a><a href="process.html" class="">Process & Safety</a><a href="team.html" class="">Team</a><a href="insights.html" class="">Insights</a><a href="about.html" class="">About</a></nav>
+<div class="headactions"><button id="themeBtn" aria-label="Toggle theme">🌙</button><span id="authArea"></span><a class="btn small" href="quote.html">Get a quote</a></div>
+</div></header><main>
+
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="index.html">Home</a> / Projects</p>
+<h1>Project case studies</h1><p>Twelve builds with the numbers attached — area, value, programme and what made each one hard.</p></div></section>
+<section class="section"><div class="wrap">
+<div class="toolbar"><div class="grow"><input id="q" type="search" placeholder="🔍 Search projects, places, types…"></div>
+<div class="sel"><select id="status"><option value="">All statuses</option><option>Completed</option><option>Under construction</option></select></div>
+<div class="sel"><select id="sort"><option value="new">Sort: Newest first</option><option value="area">Sort: Largest area</option><option value="rate">Sort: Highest rated</option><option value="az">Sort: Name A–Z</option></select></div></div>
+<div class="chips" id="chips"></div>
+<p class="lead" id="count"></p>
+<div class="grid g3" id="grid" style="margin-top:18px"></div>
+</div></section>
+</main>
+<footer><div class="wrap footgrid">
+<div><a class="logo light" href="index.html"><span class="logobox">B</span><span>BUILD<b>CORE</b><small>CONSTRUCTION LTD.</small></span></a>
+<p>We design and build homes, workplaces and industrial facilities across Bangladesh — with engineered safety, transparent budgets and handovers you can set your calendar by.</p>
+<p>📍 BuildCore Tower, Level 9, Gulshan Avenue, Dhaka 1212<br>📞 +880 1700-000847 · ✉️ hello@buildcore.example.com<br>🕘 Sat–Thu, 9:00 AM – 7:00 PM</p></div>
+<div><h4>Services</h4><a href="services.html">All services</a><a href="estimator.html">Cost estimator</a><a href="quote.html">Request a quote</a><a href="process.html">Process &amp; safety</a><a href="projects.html">Completed projects</a></div>
+<div><h4>Company</h4><a href="about.html">About BuildCore</a><a href="team.html">Leadership team</a><a href="careers.html">Careers</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div>
+<div><h4>Site briefings</h4><p>One practical email a month: material prices, approval timelines and builds worth studying.</p>
+<form class="news"><input type="email" placeholder="Your email address" aria-label="Email"><button class="btn small" type="submit">Subscribe</button></form>
+<p class="fine">Licence BC-2011-0847 · Trade licence TRAD/DNCC/084721/2011</p></div>
+</div><div class="wrap footbar"><span>© 2026 BuildCore Construction Ltd. All rights reserved.</span><span><a href="faq.html">Privacy &amp; terms</a> · <a href="dashboard.html">Client portal</a></span></div></footer>
+<a class="callfab" href="quote.html">📐 Free estimate</a>
+<script src="data.js"></script><script src="app.js"></script>
+<script>
+var cat='All';
+var cats=['All'].concat(BC_PROJECTS.map(function(p){return p.cat}).filter(function(v,i,a){return a.indexOf(v)===i}));
+document.getElementById('chips').innerHTML=cats.map(function(c){return '<button class="chip'+(c===cat?' on':'')+'" data-cat="'+c+'">'+c+'</button>'}).join('');
+function render(){
+ var q=document.getElementById('q').value.toLowerCase(),st=document.getElementById('status').value,sort=document.getElementById('sort').value;
+ var list=BC_PROJECTS.filter(function(p){return (cat==='All'||p.cat===cat)&&(!st||p.status===st)&&(p.name+' '+p.loc+' '+p.cat+' '+p.desc).toLowerCase().indexOf(q)>=0});
+ if(sort==='new')list.sort(function(a,b){return b.year-a.year});
+ if(sort==='area')list.sort(function(a,b){return b.area-a.area});
+ if(sort==='rate')list.sort(function(a,b){return b.rating-a.rating});
+ if(sort==='az')list.sort(function(a,b){return a.name.localeCompare(b.name)});
+ document.getElementById('count').textContent=list.length+' project'+(list.length===1?'':'s')+' found';
+ document.getElementById('grid').innerHTML=list.length?list.map(BC.projectCard).join(''):'<div class="empty full"><div class="big">🏗️</div><p>No project matches those filters.</p><button class="btn ghost" onclick="resetFilters()">Clear filters</button></div>';
+ BC.bindSave(document);
+}
+function resetFilters(){cat='All';document.getElementById('q').value='';document.getElementById('status').value='';
+document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c.dataset.cat==='All')});render()}
+document.getElementById('chips').addEventListener('click',function(e){if(!e.target.dataset.cat)return;cat=e.target.dataset.cat;
+document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c.dataset.cat===cat)});render()});
+['q','status','sort'].forEach(function(i){document.getElementById(i).addEventListener('input',render);document.getElementById(i).addEventListener('change',render)});
+render();
+</script></body></html>

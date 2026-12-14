@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Portal — BuildCore Construction</title>
+<meta name="description" content="BuildCore Construction — residential, commercial and industrial building across Bangladesh. Transparent estimates, engineered safety, on-time handover.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🏗️ RAJUK-enlisted contractor · Licence BC-2011-0847 · ISO 9001:2015</span><span><a href="tel:+8801700000847">📞 +880 1700-000847</a> · <a href="mailto:hello@buildcore.example.com">hello@buildcore.example.com</a></span></div></div>
+<header class="sitehead"><div class="wrap headin">
+<a class="logo" href="index.html"><span class="logobox">B</span><span>BUILD<b>CORE</b><small>CONSTRUCTION LTD.</small></span></a>
+<button id="burger" aria-label="Menu">☰</button>
+<nav id="mainNav"><a href="index.html" class="">Home</a><a href="services.html" class="">Services</a><a href="projects.html" class="">Projects</a><a href="estimator.html" class="">Cost Estimator</a><a href="process.html" class="">Process & Safety</a><a href="team.html" class="">Team</a><a href="insights.html" class="">Insights</a><a href="about.html" class="">About</a></nav>
+<div class="headactions"><button id="themeBtn" aria-label="Toggle theme">🌙</button><span id="authArea"></span><a class="btn small" href="quote.html">Get a quote</a></div>
+</div></header><main>
+
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="index.html">Home</a> / Client portal</p>
+<h1 id="dashTitle">Client portal</h1><p id="dashSub">Your estimates, quote requests, saved items and applications — all in one place.</p></div></section>
+<section class="section"><div class="wrap" id="dashWrap"></div></section>
+</main>
+<footer><div class="wrap footgrid">
+<div><a class="logo light" href="index.html"><span class="logobox">B</span><span>BUILD<b>CORE</b><small>CONSTRUCTION LTD.</small></span></a>
+<p>We design and build homes, workplaces and industrial facilities across Bangladesh — with engineered safety, transparent budgets and handovers you can set your calendar by.</p>
+<p>📍 BuildCore Tower, Level 9, Gulshan Avenue, Dhaka 1212<br>📞 +880 1700-000847 · ✉️ hello@buildcore.example.com<br>🕘 Sat–Thu, 9:00 AM – 7:00 PM</p></div>
+<div><h4>Services</h4><a href="services.html">All services</a><a href="estimator.html">Cost estimator</a><a href="quote.html">Request a quote</a><a href="process.html">Process &amp; safety</a><a href="projects.html">Completed projects</a></div>
+<div><h4>Company</h4><a href="about.html">About BuildCore</a><a href="team.html">Leadership team</a><a href="careers.html">Careers</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div>
+<div><h4>Site briefings</h4><p>One practical email a month: material prices, approval timelines and builds worth studying.</p>
+<form class="news"><input type="email" placeholder="Your email address" aria-label="Email"><button class="btn small" type="submit">Subscribe</button></form>
+<p class="fine">Licence BC-2011-0847 · Trade licence TRAD/DNCC/084721/2011</p></div>
+</div><div class="wrap footbar"><span>© 2026 BuildCore Construction Ltd. All rights reserved.</span><span><a href="faq.html">Privacy &amp; terms</a> · <a href="dashboard.html">Client portal</a></span></div></footer>
+<a class="callfab" href="quote.html">📐 Free estimate</a>
+<script src="data.js"></script><script src="app.js"></script>
+<script>
+var u=BC.user();
+var wrap=document.getElementById('dashWrap');
+if(!u){
+ wrap.innerHTML='<div class="empty panel"><div class="big">🔐</div><h2>Log in to your portal</h2>'+
+ '<p>Your saved estimates, quote requests and applications live here.</p>'+
+ '<a class="btn" href="login.html">Log in</a> <a class="btn ghost" href="signup.html">Create free account</a></div>';
+}else{
+ document.getElementById('dashTitle').textContent='Hello, '+u.name.split(' ')[0];
+ document.getElementById('dashSub').textContent='Signed in as '+u.email+' · everything below is saved on this device and survives reloads.';
+ var quotes=BC.store('quotes')||[],estimates=BC.store('estimates')||[],apps=BC.store('applications')||[],
+ msgs=BC.store('messages')||[],saved=BC.saved();
+ function savedCards(){
+  var out=[];
+  saved.forEach(function(k){var p=k.split(':');
+   if(p[0]==='service'&&BC.service(p[1]))out.push(BC.serviceCard(BC.service(p[1])));
+   if(p[0]==='project'&&BC.project(p[1]))out.push(BC.projectCard(BC.project(p[1])));
+   if(p[0]==='article'){var a=BC_ARTICLES.filter(function(x){return x.id===p[1]})[0];if(a)out.push(BC.articleCard(a))}});
+  return out;
+ }
+ function render(tab){
+  var tabs=[['quotes','📐 Quote requests ('+quotes.length+')'],['estimates','🧮 Estimates ('+estimates.length+')'],
+   ['saved','♥ Saved ('+saved.length+')'],['activity','🗂 Applications & messages'],['settings','⚙️ Settings']];
+  var html='<div class="tabs">'+tabs.map(function(t){return '<button class="tab'+(t[0]===tab?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div id="tabBody"></div>';
+  wrap.innerHTML=html;
+  wrap.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){render(b.dataset.tab)}});
+  var body=document.getElementById('tabBody');
+  if(tab==='quotes'){
+   body.innerHTML=quotes.length?quotes.map(function(q,i){
+    return '<div class="panel" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap">'+
+    '<div><h3 style="margin:0">'+q.service+'</h3><p style="color:var(--muted);margin:4px 0">Ref <b>'+q.ref+'</b> · 📍 '+q.loc+' · '+q.area+' sq ft · Budget '+q.budget+(q.promo?' · 🎉 '+q.promo:'')+'</p>'+
+    '<p style="margin:4px 0">🗓 Site visit: <b>'+BC.fmtDate(q.date)+' at '+q.time+'</b> · Status: <b style="color:var(--ok)">'+q.status+'</b></p></div>'+
+    '<button class="btn ghost small" data-cancel="'+i+'">Cancel visit</button></div></div>'}).join('')
+   :'<div class="empty panel"><div class="big">📐</div><p>No quote requests yet.</p><a class="btn" href="quote.html">Request a free estimate</a></div>';
+   body.querySelectorAll('[data-cancel]').forEach(function(b){b.onclick=function(){
+    var q=quotes.splice(+b.dataset.cancel,1)[0];BC.store('quotes',quotes);
+    BC.toast('Site visit '+q.ref+' cancelled');render('quotes')}});
+  }
+  if(tab==='estimates'){
+   body.innerHTML=estimates.length?'<div class="panel"><table><tr><th>Estimate</th><th>Type</th><th>Area</th><th>Per sq ft</th><th>Budget</th><th></th></tr>'+
+    estimates.map(function(e,i){return '<tr><td><b>'+e.name+'</b><br><small style="color:var(--muted)">'+e.id+' · '+BC.fmtDate(e.date)+'</small></td><td>'+e.type+'</td><td>'+e.area.toLocaleString()+' sq ft</td><td>'+BC.money(e.per)+'</td><td><b>'+BC.money(e.total)+'</b></td>'+
+    '<td><a class="btn small" href="quote.html">Get fixed quote</a> <button class="btn ghost small" data-delest="'+i+'">Delete</button></td></tr>'}).join('')+'</table></div>'
+   :'<div class="empty panel"><div class="big">🧮</div><p>No saved estimates yet.</p><a class="btn" href="estimator.html">Run the cost estimator</a></div>';
+   body.querySelectorAll('[data-delest]').forEach(function(b){b.onclick=function(){
+    estimates.splice(+b.dataset.delest,1);BC.store('estimates',estimates);BC.toast('Estimate deleted');render('estimates')}});
+  }
+  if(tab==='saved'){
+   var cards=savedCards();
+   body.innerHTML=cards.length?'<div class="grid g3">'+cards.join('')+'</div>'
+   :'<div class="empty panel"><div class="big">♥</div><p>Nothing saved yet — tap the heart on any service, project or article.</p><a class="btn" href="projects.html">Browse projects</a></div>';
+   BC.bindSave(body);
+   body.querySelectorAll('[data-save]').forEach(function(b){b.addEventListener('click',function(){
+    setTimeout(function(){saved=BC.saved();render('saved')},60)})});
+  }
+  if(tab==='activity'){
+   var rows=apps.map(function(a){return '<tr><td>🧑‍🏭 Job application</td><td><b>'+a.role+'</b><br><small style="color:var(--muted)">'+a.ref+'</small></td><td>'+BC.fmtDate(a.date)+'</td><td>'+a.status+'</td></tr>'})
+    .concat(msgs.map(function(m){return '<tr><td>✉️ Message</td><td><b>'+m.topic+'</b><br><small style="color:var(--muted)">'+m.ref+'</small></td><td>'+BC.fmtDate(m.date)+'</td><td>'+m.status+'</td></tr>'}));
+   body.innerHTML=rows.length?'<div class="panel"><table><tr><th>Type</th><th>Detail</th><th>Date</th><th>Status</th></tr>'+rows.join('')+'</table></div>'
+   :'<div class="empty panel"><div class="big">🗂</div><p>No applications or messages yet.</p><a class="btn" href="careers.html">See open roles</a> <a class="btn ghost" href="contact.html">Contact us</a></div>';
+  }
+  if(tab==='settings'){
+   body.innerHTML='<div class="panel" style="max-width:560px"><h3>Profile</h3>'+
+   '<form id="setForm" novalidate><div class="field"><label>Full name *</label><input id="setname" required value="'+u.name+'"><span class="err">Tell us your name</span></div>'+
+   '<div class="field"><label>Phone</label><input id="setphone" value="'+(u.phone||'')+'" placeholder="+880 1XXX-XXXXXX"></div>'+
+   '<div class="field"><label>Email</label><input value="'+u.email+'" disabled></div>'+
+   '<button class="btn" type="submit">Save changes</button></form>'+
+   '<hr style="border:none;border-top:1px solid var(--line);margin:24px 0">'+
+   '<button class="btn ghost" id="logoutBtn">Log out</button></div>';
+   document.getElementById('setForm').onsubmit=function(e){e.preventDefault();
+    if(!BC.validate(this))return;
+    u.name=document.getElementById('setname').value.trim();
+    u.phone=document.getElementById('setphone').value.trim();
+    BC.store('session',u);
+    var users=BC.store('users')||{};if(users[u.email]){users[u.email].name=u.name;users[u.email].phone=u.phone;BC.store('users',users)}
+    BC.toast('Profile updated ✓');BC.refreshChrome();};
+   document.getElementById('logoutBtn').onclick=function(){
+    localStorage.removeItem('bc_session');BC.toast('Logged out — see you soon');
+    setTimeout(function(){location.href='index.html'},700);};
+  }
+ }
+ render('quotes');
+}
+</script></body></html>

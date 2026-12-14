@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Careers — BuildCore Construction</title>
+<meta name="description" content="BuildCore Construction — residential, commercial and industrial building across Bangladesh. Transparent estimates, engineered safety, on-time handover.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🏗️ RAJUK-enlisted contractor · Licence BC-2011-0847 · ISO 9001:2015</span><span><a href="tel:+8801700000847">📞 +880 1700-000847</a> · <a href="mailto:hello@buildcore.example.com">hello@buildcore.example.com</a></span></div></div>
+<header class="sitehead"><div class="wrap headin">
+<a class="logo" href="index.html"><span class="logobox">B</span><span>BUILD<b>CORE</b><small>CONSTRUCTION LTD.</small></span></a>
+<button id="burger" aria-label="Menu">☰</button>
+<nav id="mainNav"><a href="index.html" class="">Home</a><a href="services.html" class="">Services</a><a href="projects.html" class="">Projects</a><a href="estimator.html" class="">Cost Estimator</a><a href="process.html" class="">Process & Safety</a><a href="team.html" class="">Team</a><a href="insights.html" class="">Insights</a><a href="about.html" class="">About</a></nav>
+<div class="headactions"><button id="themeBtn" aria-label="Toggle theme">🌙</button><span id="authArea"></span><a class="btn small" href="quote.html">Get a quote</a></div>
+</div></header><main>
+
+<section class="pagehead"><div class="wrap"><p class="crumb"><a href="index.html">Home</a> / Careers</p>
+<h1>Careers at BuildCore</h1><p>Permanent contracts, real training budgets and projects you will point at for decades.</p></div></section>
+<section class="section"><div class="wrap">
+<div class="toolbar"><div class="grow"><input id="q" type="search" placeholder="🔍 Search roles or departments…"></div>
+<div class="sel"><select id="dept"><option value="">All departments</option></select></div></div>
+<div class="grid g2" id="jobGrid"></div>
+<div class="panel" style="margin-top:40px" id="applyPanel"><h2 style="font-size:1.5rem">Apply</h2>
+<form id="applyForm" novalidate><div class="formgrid">
+<div class="field"><label>Role *</label><select id="ajob" required></select><span class="err">Choose a role</span></div>
+<div class="field"><label>Full name *</label><input id="aname" required placeholder="Your name"><span class="err">Tell us your name</span></div>
+<div class="field"><label>Email *</label><input id="aemail" type="email" required placeholder="you@example.com"><span class="err">Enter a valid email</span></div>
+<div class="field"><label>Phone *</label><input id="aphone" required placeholder="+880 1XXX-XXXXXX"><span class="err">We need a phone number</span></div>
+<div class="field"><label>Years of experience</label><input id="aexp" type="number" min="0" max="50" placeholder="e.g. 4"></div>
+<div class="field"><label>Portfolio / LinkedIn link</label><input id="alink" placeholder="https://…"></div>
+<div class="field full"><label>Why BuildCore? *</label><textarea id="awhy" rows="4" required data-min="30" placeholder="Tell us about a build you are proud of (at least 30 characters)…"></textarea><span class="err">Give us at least a sentence or two (30+ characters)</span></div>
+</div><button class="btn" type="submit" style="width:100%;justify-content:center">Submit application</button>
+<p style="color:var(--muted);font-size:.88rem;text-align:center">Applications are reviewed every Monday. Shortlisted candidates hear from us within 10 working days.</p></form></div>
+</div></section>
+</main>
+<footer><div class="wrap footgrid">
+<div><a class="logo light" href="index.html"><span class="logobox">B</span><span>BUILD<b>CORE</b><small>CONSTRUCTION LTD.</small></span></a>
+<p>We design and build homes, workplaces and industrial facilities across Bangladesh — with engineered safety, transparent budgets and handovers you can set your calendar by.</p>
+<p>📍 BuildCore Tower, Level 9, Gulshan Avenue, Dhaka 1212<br>📞 +880 1700-000847 · ✉️ hello@buildcore.example.com<br>🕘 Sat–Thu, 9:00 AM – 7:00 PM</p></div>
+<div><h4>Services</h4><a href="services.html">All services</a><a href="estimator.html">Cost estimator</a><a href="quote.html">Request a quote</a><a href="process.html">Process &amp; safety</a><a href="projects.html">Completed projects</a></div>
+<div><h4>Company</h4><a href="about.html">About BuildCore</a><a href="team.html">Leadership team</a><a href="careers.html">Careers</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div>
+<div><h4>Site briefings</h4><p>One practical email a month: material prices, approval timelines and builds worth studying.</p>
+<form class="news"><input type="email" placeholder="Your email address" aria-label="Email"><button class="btn small" type="submit">Subscribe</button></form>
+<p class="fine">Licence BC-2011-0847 · Trade licence TRAD/DNCC/084721/2011</p></div>
+</div><div class="wrap footbar"><span>© 2026 BuildCore Construction Ltd. All rights reserved.</span><span><a href="faq.html">Privacy &amp; terms</a> · <a href="dashboard.html">Client portal</a></span></div></footer>
+<a class="callfab" href="quote.html">📐 Free estimate</a>
+<script src="data.js"></script><script src="app.js"></script>
+<script>
+var depts=BC_JOBS.map(function(j){return j.dept}).filter(function(v,i,a){return a.indexOf(v)===i});
+document.getElementById('dept').innerHTML='<option value="">All departments</option>'+depts.map(function(d){return '<option>'+d+'</option>'}).join('');
+document.getElementById('ajob').innerHTML=BC_JOBS.map(function(j){return '<option value="'+j.id+'">'+j.title+' — '+j.loc+'</option>'}).join('');
+function render(){
+ var q=document.getElementById('q').value.toLowerCase(),dept=document.getElementById('dept').value;
+ var list=BC_JOBS.filter(function(j){return (!dept||j.dept===dept)&&(j.title+' '+j.dept+' '+j.loc).toLowerCase().indexOf(q)>=0});
+ document.getElementById('jobGrid').innerHTML=list.length?list.map(function(j){
+  return '<article class="panel"><p class="eyebrow">'+j.dept+'</p><h3>'+j.title+'</h3><p style="color:var(--muted)">'+j.desc+'</p>'+
+  '<div class="meta"><span>📍 '+j.loc+'</span><span>🕘 '+j.type+'</span><span>💰 '+j.pay+'</span></div>'+
+  '<p style="margin-top:16px"><button class="btn small" onclick="pickJob(\''+j.id+'\')">Apply for this role</button></p></article>'}).join('')
+ :'<div class="empty full"><div class="big">🧑‍🏭</div><p>No open role matches that search.</p></div>';
+}
+function pickJob(id){document.getElementById('ajob').value=id;document.getElementById('applyPanel').scrollIntoView({behavior:'smooth'});BC.toast('Role selected — complete the application below')}
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('dept').addEventListener('change',render);
+render();
+document.getElementById('applyForm').onsubmit=function(e){e.preventDefault();
+ if(!BC.validate(this))return;
+ var job=BC_JOBS.filter(function(j){return j.id===document.getElementById('ajob').value})[0];
+ var apps=BC.store('applications')||[];
+ var ref='BCA-'+Date.now().toString().slice(-6);
+ apps.unshift({ref:ref,role:job.title,date:new Date().toISOString(),status:'Under review'});
+ BC.store('applications',apps);
+ document.getElementById('applyPanel').innerHTML='<div class="empty"><div class="big">🎉</div><h2>Application received</h2>'+
+ '<p>Reference <b>'+ref+'</b> · '+job.title+'<br>Our people team reviews every Monday; shortlisted candidates hear within 10 working days. Track it in your client portal.</p>'+
+ '<a class="btn" href="dashboard.html">Open my portal</a> <a class="btn ghost" href="about.html">About BuildCore</a></div>';
+ BC.toast('Application '+ref+' submitted 🎉');window.scrollTo({top:0,behavior:'smooth'});};
+</script></body></html>
